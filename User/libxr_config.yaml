@@ -421,28 +421,3 @@ FlashLayout:
   - index: 127
     address: '0x0803F800'
     size_kb: 2.0
-device_aliases:
-  power_manager:
-    type: PowerManager
-    aliases:
-    - power_manager
-  SWDIO:
-    type: GPIO
-    aliases:
-    - SWDIO
-  SWCLK:
-    type: GPIO
-    aliases:
-    - SWCLK
-  LED:
-    type: GPIO
-    aliases:
-    - LED
-  usart1:
-    type: UART
-    aliases:
-    - usart1
-  usb_fs_cdc:
-    type: UART
-    aliases:
-    - usb_fs_cdc

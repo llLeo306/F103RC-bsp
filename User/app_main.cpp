@@ -64,15 +64,7 @@ extern "C" void app_main(void) {
 
 
 
-  // STM32UART usart1(&huart1,
-  //             usart1_rx_buf, usart1_tx_buf, 5);
   Swdprobe probe(SWCLK, SWDIO, 1u, 1'000'000u);
-  // usart1.SetConfig({
-  //     .baudrate = 115200,
-  //     .parity = LibXR::UART::Parity::NO_PARITY,
-  //     .data_bits = 8,
-  //     .stop_bits = 1,
-  // });
   LED.SetConfig({.direction = LibXR::GPIO::Direction::OUTPUT_PUSH_PULL,
                  .pull = LibXR::GPIO::Pull::NONE});
   LibXR::Semaphore sem(0);
@@ -82,12 +74,12 @@ extern "C" void app_main(void) {
       LibXR::USB::Endpoint::EPNumber::EP_AUTO,
       LibXR::USB::Endpoint::EPNumber::EP_AUTO);
   LibXR::USB::CDCUart cdc;
-=
+
   STM32USBDeviceDevFs usb_fs(
       &hpcd_USB_FS,
       {
           {usb_fs_ep0_in_buf, usb_fs_ep0_out_buf, 64, 64},
-          {usb_fs_ep1_in_buf, usb_fs_ep1_out_buf, 128, 128},
+          {usb_fs_ep1_in_buf, usb_fs_ep1_out_buf, 64, 64},
           {usb_fs_ep2_in_buf, usb_fs_ep2_out_buf, 16, 16},
           {usb_fs_ep3_in_buf, 8, true},
       },
@@ -100,21 +92,10 @@ extern "C" void app_main(void) {
 
   /* Terminal Configuration */
 
-
-  LibXR::HardwareContainer peripherals{
-    LibXR::Entry<LibXR::PowerManager>({power_manager, {"power_manager"}}),
-    LibXR::Entry<LibXR::GPIO>({SWDIO, {"SWDIO"}}),
-    LibXR::Entry<LibXR::GPIO>({SWCLK, {"SWCLK"}}),
-    LibXR::Entry<LibXR::GPIO>({LED, {"LED"}}),
-    // LibXR::Entry<LibXR::UART>({usart1, {"usart1"}}),
-  };
-
   // clang-format on
   // NOLINTEND
   /* User Code Begin 3 */
   usb_fs.Init(false);
-    HAL_NVIC_SetPriority(USB_LP_CAN1_RX0_IRQn, 1, 0); 
-  HAL_NVIC_EnableIRQ(USB_LP_CAN1_RX0_IRQn);
   usb_fs.Start(false);
   probe.LineReset();
   probe.EnterSwd();
